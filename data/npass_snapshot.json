@@ -1,0 +1,17 @@
+{
+  "version": "NPASS 3.0",
+  "download_date": "not independently verified",
+  "files": {
+    "NPASS3.0_naturalproducts_species_pair.txt": "0c80055682df5e648941833876c03956cbb4fa3254d1ac6d5dd1f2896bd480cb",
+    "NPASS3.0_naturalproducts_structure.txt": "5f2ca5c3fcd0386d65a31146122e4c8bf6dfcbea7a786ea01e6be764d69f65dc",
+    "NPASS3.0_species_info.txt": "d7d4d429e64de1268ba9d5c69f7d72fe16674731b04362b239f801b63d17d275"
+  },
+  "counts": {
+    "raw_structure_rows": 203390,
+    "raw_source_rows": 1117269,
+    "raw_organism_rows": 48940,
+    "angiosperm_valid_smiles_compounds": 111464,
+    "angiosperm_candidate_compounds": 20296
+  },
+  "homepage": "https://bidd.group/NPASS/index.php"
+}

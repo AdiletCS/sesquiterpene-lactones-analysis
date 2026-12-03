@@ -1,0 +1,135 @@
+[
+  {
+    "path": "src/__init__.py",
+    "source": "src/__init__.py",
+    "source_sha256": "95fbcee2e8a209fe35dea779886ecac37ae4bfbf6abde704ba80a99477150d7b",
+    "release_sha256": "95fbcee2e8a209fe35dea779886ecac37ae4bfbf6abde704ba80a99477150d7b",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/indices.py",
+    "source": "src/indices.py",
+    "source_sha256": "589b84a914b958eeac0e4a9862b283c76d180d82254fd5b5d9fc182c43102d16",
+    "release_sha256": "589b84a914b958eeac0e4a9862b283c76d180d82254fd5b5d9fc182c43102d16",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/automatic_mapping.py",
+    "source": "src/automatic_mapping.py",
+    "source_sha256": "7f471ad447f6e533b98452a95f14e53b5a2badf05b1f9513691d829976d41e21",
+    "release_sha256": "7f471ad447f6e533b98452a95f14e53b5a2badf05b1f9513691d829976d41e21",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/skeleton_templates.py",
+    "source": "src/skeleton_templates.py",
+    "source_sha256": "d1e8cf4aed8b062abd7dc2ea03726782b9a392921a87901864a420e5deeeaf24",
+    "release_sha256": "d1e8cf4aed8b062abd7dc2ea03726782b9a392921a87901864a420e5deeeaf24",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/structure_screen.py",
+    "source": "src/structure_screen.py",
+    "source_sha256": "09fd8db1a3398c52538c3adbf7cfe07a0b2637220e8d93a73e8844062d5fbe6e",
+    "release_sha256": "09fd8db1a3398c52538c3adbf7cfe07a0b2637220e8d93a73e8844062d5fbe6e",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/prepare_npass.py",
+    "source": "src/prepare_npass.py",
+    "source_sha256": "f5d5d679edf140e0c95c9bed5273f2c939a2150a46f9486d408b40c754d7e04a",
+    "release_sha256": "f5d5d679edf140e0c95c9bed5273f2c939a2150a46f9486d408b40c754d7e04a",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/run_mapping_validation.py",
+    "source": "src/run_mapping_validation.py",
+    "source_sha256": "cb3d8a992ef813d51ab2ec84c1ae68e4041b5ddbbf24872aa34e18a4c81d1049",
+    "release_sha256": "cb3d8a992ef813d51ab2ec84c1ae68e4041b5ddbbf24872aa34e18a4c81d1049",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/calculate_npass_indices.py",
+    "source": "src/calculate_npass_indices.py",
+    "source_sha256": "67796e8fce6a9f6404a73321e280cb29f6490ece3c5ea8f30e0f07a9b2eb60b2",
+    "release_sha256": "67796e8fce6a9f6404a73321e280cb29f6490ece3c5ea8f30e0f07a9b2eb60b2",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/final_statistics.py",
+    "source": "src/final_statistics.py",
+    "source_sha256": "45bac3943e370bc610760d0002c1287167fb726d3ce25411e2e0c556fbe31361",
+    "release_sha256": "45bac3943e370bc610760d0002c1287167fb726d3ce25411e2e0c556fbe31361",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/final_taxonomy.py",
+    "source": "src/final_taxonomy.py",
+    "source_sha256": "9de5bee2f18ccb569279abf9c304b84478e71646c6067143a35944ed93be1073",
+    "release_sha256": "9de5bee2f18ccb569279abf9c304b84478e71646c6067143a35944ed93be1073",
+    "reason": "Unmodified scientific module or required import dependency"
+  },
+  {
+    "path": "src/statistics_checks.py::exact_values",
+    "source": "src/reviewer_statistics.py::exact_values",
+    "source_sha256": "9e4f39cf805fca32ce47df192b8985d170cb238fb0f90b72ea6daffc07014cca",
+    "release_sha256": "9e4f39cf805fca32ce47df192b8985d170cb238fb0f90b72ea6daffc07014cca",
+    "reason": "Function copied verbatim; only unused audit/report orchestration omitted"
+  },
+  {
+    "path": "src/statistics_checks.py::summary",
+    "source": "src/reviewer_statistics.py::summary",
+    "source_sha256": "78c2c84c8d46328bba7ddb982d041cb53407526b102bdcfa67f225e3411b56b5",
+    "release_sha256": "78c2c84c8d46328bba7ddb982d041cb53407526b102bdcfa67f225e3411b56b5",
+    "reason": "Function copied verbatim; only unused audit/report orchestration omitted"
+  },
+  {
+    "path": "src/statistics_checks.py::taxon_statistics",
+    "source": "src/reviewer_statistics.py::taxon_statistics",
+    "source_sha256": "113c6bef8bac5edaee289394ba6c45fc43276ce1826f2d2474b2c83ac98fa7ac",
+    "release_sha256": "113c6bef8bac5edaee289394ba6c45fc43276ce1826f2d2474b2c83ac98fa7ac",
+    "reason": "Function copied verbatim; only unused audit/report orchestration omitted"
+  },
+  {
+    "path": "src/statistics_checks.py::broad_type",
+    "source": "src/reviewer_statistics.py::broad_type",
+    "source_sha256": "74765c7b25c9ed78333b5a61a572644a61d10db86d24bd3013ab43b9112817eb",
+    "release_sha256": "74765c7b25c9ed78333b5a61a572644a61d10db86d24bd3013ab43b9112817eb",
+    "reason": "Function copied verbatim; only unused audit/report orchestration omitted"
+  },
+  {
+    "path": "src/statistics_checks.py::distributions",
+    "source": "src/reviewer_statistics.py::distributions",
+    "source_sha256": "c155ab2bcc4e0ca04abec3ef700a91796b04779c32e690dc9550ec84d896e3d6",
+    "release_sha256": "c155ab2bcc4e0ca04abec3ef700a91796b04779c32e690dc9550ec84d896e3d6",
+    "reason": "Function copied verbatim; only unused audit/report orchestration omitted"
+  },
+  {
+    "path": "tests/test_table1.py",
+    "source": "tests/test_table1.py",
+    "source_sha256": "ef2340def0bc181bed33de751d22560d7a6ea4824463815dc3531812468df51e",
+    "release_sha256": "5fe2a80ab0eb7e68c55773be040af4c477d25d69014e21e8b18920a4cfb0d6e1",
+    "reason": "Historical assertions preserved; module skips explicitly when private reference inputs are absent"
+  },
+  {
+    "path": "tests/test_structure_screen.py",
+    "source": "tests/test_structure_screen.py",
+    "source_sha256": "ea7eea2dde73ec153fe57c4b053873b95a6a3d1be7079a5ad0e7fb692c34fbec",
+    "release_sha256": "591efbc1824d0df605667f14c93148078149461f01c43a4ec8e4b579adfb60fa",
+    "reason": "Historical assertions preserved; module skips explicitly when private reference inputs are absent"
+  },
+  {
+    "path": "tests/test_automatic_mapping.py",
+    "source": "tests/test_automatic_mapping.py",
+    "source_sha256": "f5040e5938a47532ae6226ba3c5481dab9071282c73a8dd26d3dc1915ff41eab",
+    "release_sha256": "64d5dc565e47c083321f2a191b218b1d5690b42d6af11aef9432f66a997c0079",
+    "reason": "Historical assertions preserved; module skips explicitly when private reference inputs are absent"
+  },
+  {
+    "path": "tests/test_statistics_checks.py",
+    "source": "tests/test_reviewer_statistics.py",
+    "source_sha256": "8680e0b07c283c5418ed5295b497d2ca2d581e61ba81022fe25ed2b230f7f58e",
+    "release_sha256": "f2c80d6d8cb3c0853a665b06e111d75e8cdfa842fd7ab1fad11c9abce9a117de",
+    "reason": "Only module/fixture paths adapted to standalone repository; assertions unchanged"
+  }
+]

@@ -1,0 +1,40 @@
+# Local data, runs and validation work; never upload the full NPASS download.
+/data/npass/
+NPASS3.0_*.txt
+/outputs/
+/results/
+/tmp/
+/data/taxonomy/
+/.validation/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+desktop.ini
+# Accidental documents/archives do not belong in this scientific source release.
+*.docx
+*.pdf
+*.zip
+*.7z
+*.tar.gz
+
+# Private scientific inputs: excluded even after local connection.
+/private_inputs/
+/data/reference/
+/data/fixtures/
+/data/snapshots/
+/data/derived/
