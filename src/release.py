@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+import zipfile
 
 import numpy as np
 import pandas as pd
@@ -28,6 +29,10 @@ def sha256(path):
     return h.hexdigest()
 
 def csv(path):
+    path=Path(path)
+    if path.parent.name=='derived' and path.parent.parent.name=='data':
+        alias=CSV_ALIASES.get(path.name)
+        if alias:path=path.parent.parent/alias
     return pd.read_csv(path,keep_default_na=False,dtype={'np_id':str,'skeletal_code':str})
 
 def new_output(value):
@@ -43,7 +48,7 @@ def compare(actual,expected,keys,columns):
     pd.testing.assert_frame_equal(a,b,check_dtype=False,check_exact=False,atol=1e-12,rtol=1e-12)
 
 def check_files(reference):
-    manifest=json.loads((reference/'provenance/files_sha256.json').read_text(encoding='utf8'))
+    manifest=json.loads((reference/'manifest.json').read_text(encoding='utf8'))['files']
     for name,h in manifest.items():
         if sha256(reference/name)!=h:raise AssertionError('Release integrity mismatch: '+name)
     return len(manifest)
@@ -126,8 +131,7 @@ def write_tables(outputs,out):
 
 def verify(args):
     checked=check_files(ROOT)
-    from .local_inputs import check_local_inputs
-    check_local_inputs()
+    prepare_historical()
     out=new_output(args.output)
     chem=csv(ROOT/'data/derived/all_compound_indices_3169.csv')
     obs=csv(ROOT/'data/derived/compound_species_9578.csv')
@@ -141,10 +145,9 @@ def verify(args):
 def reproduce(args):
     check_files(ROOT)
     if rdBase.rdkitVersion!='2022.09.5':raise RuntimeError('Exact reproduction requires RDKit 2022.09.5')
-    from .local_inputs import check_local_inputs
-    check_local_inputs()
+    prepare_historical()
     raw=Path(args.npass).resolve()
-    files=json.loads((ROOT/'data/npass_snapshot.json').read_text(encoding='utf8'))['files']
+    files=metadata()['raw_snapshot']['files']
     for name,h in files.items():
         if not (raw/name).is_file():raise FileNotFoundError(raw/name)
         if sha256(raw/name)!=h:raise ValueError('Different NPASS snapshot: '+name)
@@ -213,9 +216,55 @@ def worker(args):
     final_statistics.comparisons=no_historical_comparison
     final_statistics.main()
 
+
+CSV_ALIASES = {'all_compound_indices_3169.csv': 'compound_results_3169.csv', 'excluded_37_with_reasons.csv': 'excluded_37.csv', 'table1_checked.csv': 'table1_410_machine_readable.csv', 'compound_species_9578.csv': 'compound_species_9578.csv', 'table2_corrected.csv': 'table2_corrected.csv', 'table3_checked.csv': 'table3_checked.csv'}
+
+def metadata():
+    return json.loads((ROOT/'manifest.json').read_text(encoding='utf8'))
+
+def unpack_verified(archive,destination,expected):
+    """Verify the complete archive before copying; never overwrite a different input."""
+    destination=Path(destination).resolve()
+    payload={}
+    with zipfile.ZipFile(archive) as z:
+        names=z.namelist()
+        if len(names)!=len(expected) or set(names)!=set(expected):
+            raise ValueError('Archive member set differs from manifest')
+        for name,digest in expected.items():
+            rel=Path(name)
+            if rel.is_absolute() or rel.drive or '..' in rel.parts:
+                raise ValueError('Unsafe archive member path')
+            target=(destination/rel).resolve()
+            if not target.is_relative_to(destination):raise ValueError('Archive path outside destination')
+            value=z.read(name)
+            if hashlib.sha256(value).hexdigest()!=digest:raise ValueError('Archive SHA256 mismatch: '+name)
+            if target.exists() and (not target.is_file() or sha256(target)!=digest):
+                raise ValueError('Refusing to overwrite a different input: '+name)
+            payload[target]=value
+    copied=0
+    for target,value in payload.items():
+        if not target.exists():
+            target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(value);copied+=1
+    return copied
+
+def prepare_historical():
+    m=metadata()
+    return unpack_verified(ROOT/'data/historical_inputs.zip',ROOT,
+                           m['archive_members']['data/historical_inputs.zip'])
+
+def prepare(args):
+    check_files(ROOT)
+    historic=prepare_historical()
+    raw=unpack_verified(ROOT/'data/npass_source.zip',ROOT/'data/npass',
+                        metadata()['archive_members']['data/npass_source.zip'])
+    print(f'Prepared {historic} historical and {raw} NPASS files; existing matching inputs kept.')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='command',required=True)
+    p=commands.add_parser('prepare',help='Unpack and verify the exact NPASS and historical inputs')
+    p.set_defaults(run=prepare)
     p=commands.add_parser('verify',help='Verify distributed results and recompute their statistics; no raw NPASS')
     p.add_argument('--output',default='outputs/derived_check');p.set_defaults(run=verify)
     p=commands.add_parser('reproduce',help='Full calculation from matching NPASS files, with frozen taxonomy')

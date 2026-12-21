@@ -57,12 +57,12 @@ class ReviewerStatisticsTests(unittest.TestCase):
         self.assertNotEqual(broad_type('1.2.1.2'),broad_type('1.2'))
 
     def test_saved_table2_has_only_qualifying_genera(self):
-        p=ROOT/'data/derived/table2_corrected.csv'
+        p=ROOT/'data/table2_corrected.csv'
         if not p.exists():self.skipTest('Generate reviewer analysis first')
         d=pd.read_csv(p)
         self.assertTrue(d.n_species.ge(3).all())
         self.assertFalse(d.genus.eq('Psilostrophe').any())
-        obs=pd.read_csv(ROOT/'data/derived/compound_species_9578.csv')
+        obs=pd.read_csv(ROOT/'data/compound_species_9578.csv')
         for row in d.itertuples():
             part=obs[obs.genus.eq(row.genus)&obs.family.eq('Asteraceae')]
             self.assertEqual(row.n_npass_ids,part.np_id.nunique())
@@ -71,7 +71,7 @@ class ReviewerStatisticsTests(unittest.TestCase):
             self.assertAlmostEqual(row.EA_S_species,part.groupby('species').S.mean().mean(),places=12)
 
     def test_saved_37_reasons_account_for_every_withheld_id(self):
-        p=ROOT/'data/derived/excluded_37_with_reasons.csv'
+        p=ROOT/'data/excluded_37.csv'
         if not p.exists():self.skipTest('Generate reviewer analysis first')
         d=pd.read_csv(p)
         self.assertEqual(len(d),37);self.assertTrue(d.np_id.is_unique)
